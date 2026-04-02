@@ -43,6 +43,10 @@ User gets feedback
 
 ```
 import csv
+import os
+import matplotlib.pyplot as plt
+
+FILE_NAME = "energy_data.csv"
 
 # Function to calculate cost
 def calculate_cost(units, price_per_unit):
@@ -50,14 +54,42 @@ def calculate_cost(units, price_per_unit):
 
 # Function to calculate carbon footprint
 def calculate_co2(units):
-    # Average: 0.85 kg CO2 per kWh
-    return units * 0.85
+    return units * 0.85  # kg CO2 per kWh
 
 # Save data to CSV
 def save_data(data):
-    with open("energy_data.csv", "a", newline="") as file:
+    with open(FILE_NAME, "a", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(data)
+
+# Load data from CSV
+def load_data():
+    data = []
+    if os.path.exists(FILE_NAME):
+        with open(FILE_NAME, "r") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                if row:
+                    data.append([float(x) for x in row])
+    return data
+
+# Plot graph
+def plot_data(data):
+    if not data:
+        print("No data to plot.")
+        return
+
+    units = [row[0] for row in data]
+    cost = [row[2] for row in data]
+
+    plt.figure()
+    plt.plot(units, label="Units (kWh)")
+    plt.plot(cost, label="Cost (₹)")
+    plt.title("Energy Usage & Cost Over Time")
+    plt.xlabel("Entries")
+    plt.ylabel("Values")
+    plt.legend()
+    plt.show()
 
 # Main program
 def main():
@@ -81,13 +113,17 @@ def main():
     else:
         print("✅ Good job! Your usage is efficient.")
 
+    # Load and plot data
+    data = load_data()
+    plot_data(data)
+
 if __name__ == "__main__":
     main()
 ```
+<img width="1859" height="938" alt="image" src="https://github.com/user-attachments/assets/03759978-cd2c-4575-92f6-fb79a09c3e54" />
 
-<img width="1491" height="916" alt="image" src="https://github.com/user-attachments/assets/68e2483e-40e7-411b-95ea-d4a0d1c19f7b" />
+<img width="1909" height="973" alt="image" src="https://github.com/user-attachments/assets/b9cbe57f-34c6-403e-87b3-ac256fd8e528" />
 
-<img width="1472" height="925" alt="image" src="https://github.com/user-attachments/assets/1cfcb962-d193-4613-be54-c42055c86f49" />
 
 ## Sample output 
 ```
@@ -102,8 +138,9 @@ Total Cost: ₹300.00
 Carbon Emission: 51.00 kg CO2
 ⚠️ High energy usage! Try switching off unused devices.
 ```
+<img width="773" height="496" alt="image" src="https://github.com/user-attachments/assets/35fac6fb-2c23-464b-bfda-5bee2a865ca0" />
+<img width="1919" height="1172" alt="image" src="https://github.com/user-attachments/assets/bf144dcf-38a8-4886-919e-1522c6531b27" />
 
-<img width="692" height="263" alt="image" src="https://github.com/user-attachments/assets/ab55348e-7cff-4ded-a9a9-15fb4ffaa840" />
 
 ## Output breakdown
 60 kWh × ₹5 → ₹300
